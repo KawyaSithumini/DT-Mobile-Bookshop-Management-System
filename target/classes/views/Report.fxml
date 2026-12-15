@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="reportsRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" spacing="15.0" style="-fx-background-color: #F5F6FA;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dtmobilebookshop.controller.ReportController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   <children>
+      <HBox fx:id="reportsHeader" alignment="CENTER_LEFT" prefHeight="45.0" spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="reportsTitleLabel" text="Reports Management" textFill="#1e293b">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <Label fx:id="reportsSubtitleLabel" text="Generate and view business reports" textFill="#64748b">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <HBox fx:id="reportFilterArea" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="950.0" spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="reportTypeLabel" text="Select Report Type">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="reportTypeComboBox" prefHeight="38.0" prefWidth="250.0" promptText="Select report type" />
+            <Button fx:id="generateReportBtn" mnemonicParsing="false" onAction="#generateReport" prefHeight="38.0" prefWidth="150.0" style="-fx-background-color: #2563EB; -fx-background-radius: 6;" text="Generate Report" textFill="WHITE" />
+         </children>
+      </HBox>
+      <HBox fx:id="reportDateFilterArea" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="950.0" spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="fromDateFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="250.0" spacing="6.0">
+               <children>
+                  <Label fx:id="fromDateLabel" text="From Date">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <DatePicker fx:id="fromDatePicker" prefHeight="38.0" prefWidth="250.0" promptText="Select start date" />
+               </children>
+            </VBox>
+            <VBox fx:id="toDateFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="250.0" spacing="6.0">
+               <children>
+                  <Label fx:id="toDateLabel" text="To Date">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <DatePicker fx:id="toDatePicker" prefHeight="38.0" prefWidth="250.0" promptText="Select end date" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox fx:id="reportSummaryArea" alignment="CENTER_LEFT" prefHeight="110.0" prefWidth="950.0" spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="totalRecordsCard" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="290.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 10;">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <Label fx:id="totalRecordsTitleLabel" text="Total Records" textFill="#64748b">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="totalRecordsValueLabel" text="0" textFill="#1e293b">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox fx:id="totalAmountCard" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="290.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 10;">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <Label fx:id="totalAmountTitleLabel" text="Total Amount" textFill="#64748b">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="totalAmountValueLabel" text="Rs. 0.00" textFill="#059669">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox fx:id="reportStatusCard" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="290.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 10;">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <Label fx:id="reportStatusTitleLabel" text="Report Status" textFill="#64748b">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="reportStatusValueLabel" text="Not Generated" textFill="#d97706">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <VBox fx:id="reportTableContainer" prefHeight="300.0" prefWidth="950.0" spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="reportTableTitleLabel" text="Report Details">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <TableView fx:id="reportTable" prefHeight="250.0" prefWidth="950.0">
+              <columns>
+                <TableColumn fx:id="colReportId" prefWidth="75.0" text="Record ID" />
+                <TableColumn fx:id="colReportName" prefWidth="75.0" text="Description" />
+                  <TableColumn fx:id="colReportDate" prefWidth="75.0" text="Date" />
+                  <TableColumn fx:id="colReportCategory" prefWidth="75.0" text="Category/Type" />
+                  <TableColumn fx:id="colReportAmount" prefWidth="75.0" text="Amount (Rs.)" />
+              </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+         </children>
+      </VBox>
+      <HBox fx:id="reportActionArea" alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="950.0" spacing="12.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Button fx:id="exportPdfBtn" mnemonicParsing="false" onAction="#exportPdf" prefHeight="38.0" prefWidth="130.0" style="-fx-background-color: #DC2626; -fx-background-radius: 6;" text="Export PDF" textFill="WHITE" />
+            <Button fx:id="exportExcelBtn" mnemonicParsing="false" onAction="#exportExcel" prefHeight="38.0" prefWidth="140.0" style="-fx-background-color: #059669; -fx-background-radius: 6;" text="Export Excel" textFill="WHITE" />
+            <Button fx:id="printReportBtn" mnemonicParsing="false" onAction="#printReport" prefHeight="38.0" prefWidth="130.0" style="-fx-background-color: #2563EB; -fx-background-radius: 6;" text="Print Report" textFill="WHITE" />
+         </children>
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+      </HBox>
+   </children>
+</VBox>

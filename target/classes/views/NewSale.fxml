@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="newSaleRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="750.0" spacing="15.0" style="-fx-background-color: #F5F6FA;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dtmobilebookshop.controller.NewSaleControlle">
+   <padding>
+      <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+   </padding>
+   <children>
+      <Label fx:id="newSaleTitleLabel" text="Create New Sale" textFill="#1e293b">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <VBox fx:id="saleCustomerFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="700.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="saleCustomerLabel" text="Select Customer">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="saleCustomerComboBox" maxWidth="-Infinity" prefHeight="38.0" prefWidth="700.0" promptText="Select a customer" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="700.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="saleEmployeeLabel" text="Select Employee">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="saleEmployeeComboBox" maxWidth="-Infinity" prefHeight="38.0" prefWidth="700.0" promptText="Select an employee" />
+         </children>
+      </VBox>
+      <VBox fx:id="saleProductFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="700.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="saleProductLabel" text="Select Product">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="saleProductComboBox" maxWidth="-Infinity" prefHeight="38.0" prefWidth="700.0" promptText="Select a product" />
+         </children>
+      </VBox>
+      <HBox fx:id="saleQuantityArea" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="700.0" spacing="12.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="saleQuantityFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="250.0" spacing="6.0">
+               <children>
+                  <Label fx:id="saleQuantityLabel" text="Quantity">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="saleQuantityTextField" prefHeight="38.0" prefWidth="250.0" promptText="Enter quantity" />
+               </children>
+            </VBox>
+            <Button fx:id="addToCartBtn" mnemonicParsing="false" onAction="#addToCart" prefHeight="38.0" prefWidth="150.0" style="-fx-background-color: #2563EB; -fx-background-radius: 6;" text="+ Add to Cart" textFill="WHITE" />
+         </children>
+      </HBox>
+      <TableView fx:id="saleItemsTable" prefHeight="250.0" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colItemProduct" prefWidth="75.0" text="Product" />
+          <TableColumn fx:id="colItemPrice" prefWidth="75.0" text="Unit Price" />
+            <TableColumn fx:id="colItemQuantity" prefWidth="75.0" text="Quantity" />
+            <TableColumn fx:id="colItemSubtotal" prefWidth="75.0" text="Subtotal" />
+            <TableColumn fx:id="colItemAction" prefWidth="75.0" text="Action" />
+        </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+      <HBox fx:id="salePaymentArea" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="700.0" spacing="20.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="discountFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="250.0" spacing="6.0">
+               <children>
+                  <Label fx:id="discountLabel" text="Discount (Rs.)">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="discountTextField" prefHeight="38.0" prefWidth="250.0" promptText="Enter discount amount" />
+               </children>
+            </VBox>
+            <VBox fx:id="paymentMethodFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="250.0" spacing="6.0">
+               <children>
+                  <Label fx:id="paymentMethodLabel" text="Payment Method">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="paymentMethodComboBox" prefHeight="38.0" prefWidth="250.0" promptText="Select payment method" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox fx:id="saleTotalArea" alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="700.0" spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="totalAmountTitleLabel" text="Total Amount:" textFill="#1e293b">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label fx:id="totalAmountLabel" text="Rs. 0.00" textFill="#059669">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <HBox fx:id="saleFormButtonArea" alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="700.0" spacing="12.0" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+         <children>
+            <Button fx:id="completeSaleBtn" mnemonicParsing="false" onAction="#completeSale" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #059669; -fx-background-radius: 6;" text="Complete Sale" textFill="WHITE" />
+            <Button fx:id="cancelSaleBtn" mnemonicParsing="false" onAction="#cancelSale" prefHeight="40.0" prefWidth="110.0" style="-fx-background-color: #64748B; -fx-background-radius: 6;" text="Cancel" textFill="WHITE" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

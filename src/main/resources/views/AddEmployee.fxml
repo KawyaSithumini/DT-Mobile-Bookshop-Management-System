@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="addEmployeeRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="600.0" spacing="15.0" style="-fx-background-color: #F5F6FA;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dtmobilebookshop.controller.AddEmployeeController">
+   <children>
+      <Label fx:id="employeeFormTitleLabel" text="Add New Employee" textFill="#1e293b">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <HBox fx:id="employeeNameInputArea" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="550.0" spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="firstNameFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="260.0" spacing="6.0">
+               <children>
+                  <Label fx:id="firstNameLabel" text="First Name">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="firstNameTextField" prefHeight="38.0" prefWidth="260.0" promptText="Enter first name" />
+               </children>
+            </VBox>
+            <VBox fx:id="lastNameFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="260.0" spacing="6.0">
+               <children>
+                  <Label fx:id="lastNameLabel" text="Last Name">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="lastNameTextField" prefHeight="38.0" prefWidth="260.0" promptText="Enter last name" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox fx:id="employeeDetailsInputArea" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="550.0" spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="positionFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="260.0" spacing="6.0">
+               <children>
+                  <Label fx:id="positionLabel" text="Position">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="positionComboBox" prefHeight="38.0" prefWidth="260.0" promptText="Select position" />
+               </children>
+            </VBox>
+            <VBox fx:id="employeePhoneFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="260.0" spacing="6.0">
+               <children>
+                  <Label fx:id="employeePhoneLabel" text="Phone Number">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="employeePhoneTextField" prefHeight="38.0" prefWidth="260.0" promptText="Enter phone number" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox fx:id="employeeWorkInputArea" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="550.0" spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="hireDateFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="260.0" spacing="6.0">
+               <children>
+                  <Label fx:id="hireDateLabel" text="Hire Date">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <DatePicker fx:id="hireDatePicker" prefHeight="38.0" prefWidth="260.0" promptText="Select hire date" />
+               </children>
+            </VBox>
+            <VBox fx:id="employeeSalaryFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="260.0" spacing="6.0">
+               <children>
+                  <Label fx:id="employeeSalaryLabel" text="Monthly Salary (Rs.)">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="employeeSalaryTextField" prefHeight="38.0" prefWidth="260.0" promptText="Enter monthly salary" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox fx:id="employeeFormButtonArea" alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="550.0" spacing="12.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Button fx:id="saveEmployeeBtn" mnemonicParsing="false" onAction="#saveEmployee" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #059669; -fx-background-radius: 6;" text="Save Employee" textFill="WHITE" />
+            <Button fx:id="cancelEmployeeBtn" mnemonicParsing="false" onAction="#cancelEmployee" prefHeight="40.0" prefWidth="110.0" style="-fx-background-color: #64748B; -fx-background-radius: 6;" text="Cancel" textFill="WHITE" />
+         </children>
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+   </padding>
+</VBox>

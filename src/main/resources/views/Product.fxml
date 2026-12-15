@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" spacing="15.0" style="-fx-background-color: #F5F6FA;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dtmobilebookshop.controller.ProductController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   <children>
+      <HBox fx:id="productHeader" alignment="CENTER_LEFT" prefHeight="45.0" spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="productTitleLabel" text="Product Management" textFill="#1e293b">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+            <Button fx:id="addProductBtn" mnemonicParsing="false" onAction="#addProduct" prefHeight="38.0" prefWidth="130.0" style="-fx-background-color: #2563EB; -fx-background-radius: 6;" text="+ Add Product" textFill="WHITE" />
+         </children>
+      </HBox>
+      <HBox fx:id="productSearchArea" alignment="CENTER_LEFT" prefHeight="45.0" prefWidth="200.0" spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <TextField fx:id="productSearchField" prefHeight="38.0" prefWidth="300.0" promptText="Search products..." style="-fx-background-color: white; -fx-background-radius: 6; -fx-border-color: #D1D5DB; -fx-border-radius: 6;" HBox.hgrow="ALWAYS" />
+            <Button fx:id="searchProductBtn" mnemonicParsing="false" onAction="#searchProduct" prefHeight="38.0" prefWidth="85.0" style="-fx-background-color: #2563EB; -fx-background-radius: 6;" text="Search" textFill="WHITE" />
+            <ComboBox fx:id="categoryFilterComboBox" prefHeight="38.0" prefWidth="160.0" promptText="All Categories" />
+         </children>
+      </HBox>
+      <TableView fx:id="productTable" prefHeight="450.0" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colProductId" prefWidth="75.0" text="Product ID" />
+          <TableColumn fx:id="colSku" prefWidth="75.0" text="SKU" />
+            <TableColumn fx:id="colProductName" prefWidth="75.0" text="Product Name" />
+            <TableColumn fx:id="colCategory" prefWidth="75.0" text="Category" />
+            <TableColumn fx:id="colSupplier" prefWidth="75.0" text="Supplier" />
+            <TableColumn fx:id="colBuyingPrice" prefWidth="75.0" text="Buying Price" />
+            <TableColumn fx:id="colSellingPrice" prefWidth="75.0" text="Selling Price" />
+            <TableColumn fx:id="colStock" prefWidth="75.0" text="Stock" />
+        </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+      <HBox fx:id="productActionArea" alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="200.0" spacing="12.0" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+         <children>
+            <Button fx:id="updateProductBtn" mnemonicParsing="false" onAction="#updateProduct" prefHeight="38.0" prefWidth="140.0" style="-fx-background-color: #2563EB; -fx-background-radius: 6;" text="Update Product" textFill="WHITE" />
+            <Button fx:id="deleteProductBtn" mnemonicParsing="false" onAction="#deleteProduct" prefHeight="38.0" prefWidth="140.0" style="-fx-background-color: #DC2626; -fx-background-radius: 6;" text="Delete Product" textFill="WHITE" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

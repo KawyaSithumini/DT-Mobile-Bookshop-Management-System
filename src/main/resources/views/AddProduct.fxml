@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="rootAddProduct" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="550.0" spacing="15.0" style="-fx-background-color: #F5F6FA;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dtmobilebookshop.controller.AddProductController">
+   <padding>
+      <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+   </padding>
+   <children>
+      <Label fx:id="formTitleLabel" text="Add New Product">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="500.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="SKU" />
+            <TextField fx:id="skuTextField" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="500.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Product Name" />
+            <TextField fx:id="productNameTextField" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="500.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Category" />
+            <ComboBox fx:id="categoryComboBox" prefWidth="150.0" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="500.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Supplier" />
+            <ComboBox fx:id="supplierComboBox" prefWidth="150.0" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="500.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Product Type" />
+            <ComboBox fx:id="productTypeComboBox" prefWidth="150.0" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="500.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Buying Price" />
+            <TextField fx:id="buyingPriceTextField" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="500.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Selling Price" />
+            <TextField fx:id="sellingPriceTextField" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_RIGHT" prefHeight="45.0" prefWidth="500.0" spacing="12.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Button fx:id="saveProductBtn" mnemonicParsing="false" onAction="#saveProduct" prefHeight="40.0" prefWidth="120.0" style="-fx-background-color: #2563EB; -fx-background-radius: 6;" text="Save Product" textFill="WHITE" />
+            <Button fx:id="cancelBtn" mnemonicParsing="false" onAction="#cancelProduct" prefHeight="40.0" prefWidth="120.0" style="-fx-background-color: #64748B; -fx-background-radius: 6;" text="Cancel" textFill="WHITE" />
+         </children>
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+      </HBox>
+   </children>
+</VBox>

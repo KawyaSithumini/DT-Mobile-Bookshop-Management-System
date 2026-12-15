@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="addUserRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="550.0" spacing="15.0" style="-fx-background-color: #F5F6FA;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dtmobilebookshop.controller.AddUserController">
+   <padding>
+      <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+   </padding>
+   <children>
+      <Label fx:id="userFormTitleLabel" text="Add New User" textFill="#1e293b">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <HBox fx:id="userBasicInputArea" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="500.0" spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="usernameFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="240.0" spacing="6.0">
+               <children>
+                  <Label fx:id="usernameLabel" text="Username">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="usernameTextField" prefHeight="38.0" prefWidth="240.0" promptText="Enter username" />
+               </children>
+            </VBox>
+            <VBox fx:id="userEmailFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="240.0" spacing="6.0">
+               <children>
+                  <Label fx:id="userEmailLabel" text="Email Address">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="emailTextField" prefHeight="38.0" prefWidth="240.0" promptText="Enter email address" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox fx:id="userPasswordInputArea" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="500.0" spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="passwordFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="240.0" spacing="6.0">
+               <children>
+                  <Label fx:id="passwordLabel" text="Password">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <PasswordField fx:id="passwordField" prefHeight="38.0" prefWidth="240.0" promptText="Enter password" />
+               </children>
+            </VBox>
+            <VBox fx:id="confirmPasswordFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="240.0" spacing="6.0">
+               <children>
+                  <Label fx:id="confirmPasswordLabel" text="Confirm Password">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <PasswordField fx:id="confirmPasswordField" prefHeight="38.0" prefWidth="240.0" promptText="Re-enter password" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <VBox fx:id="userRoleFieldContainer" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="500.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="userRoleLabel" text="User Role">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="userRoleComboBox" prefHeight="38.0" prefWidth="500.0" promptText="Select user role" />
+         </children>
+      </VBox>
+      <HBox fx:id="userFormButtonArea" alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="500.0" spacing="12.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Button fx:id="saveUserBtn" mnemonicParsing="false" onAction="#saveUser" prefHeight="38.0" prefWidth="140.0" style="-fx-background-color: #059669; -fx-background-radius: 6;" text="Save User" textFill="WHITE" />
+            <Button fx:id="cancelUserBtn" mnemonicParsing="false" onAction="#cancelUser" prefHeight="38.0" prefWidth="110.0" style="-fx-background-color: #64748B; -fx-background-radius: 6;" text="Cancel" textFill="WHITE" />
+         </children>
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+      </HBox>
+   </children>
+</VBox>

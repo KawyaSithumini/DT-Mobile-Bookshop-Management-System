@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="addServiceRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="650.0" spacing="15.0" style="-fx-background-color: #F5F6FA;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dtmobilebookshop.controller.AddServiceController">
+   <padding>
+      <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+   </padding>
+   <children>
+      <Label fx:id="serviceFormTitleLabel" text="Create New Service" textFill="#1e293b">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <VBox fx:id="serviceCustomerFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="600.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="serviceCustomerLabel" text="Select Customer">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="serviceCustomerComboBox" maxWidth="-Infinity" prefHeight="38.0" prefWidth="600.0" promptText="Select a customer (Optional)" />
+         </children>
+      </VBox>
+      <VBox fx:id="serviceEmployeeFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="600.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="serviceEmployeeLabel" text="Select Employee">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="serviceEmployeeComboBox" maxWidth="-Infinity" prefHeight="38.0" prefWidth="600.0" promptText="Select an employee" />
+         </children>
+      </VBox>
+      <VBox fx:id="serviceTypeFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="600.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="serviceTypeLabel" text="Select Service Type">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="serviceTypeComboBox" maxWidth="-Infinity" prefHeight="38.0" prefWidth="600.0" promptText="Select a service type" />
+         </children>
+      </VBox>
+      <HBox fx:id="serviceInputArea" alignment="CENTER_LEFT" prefHeight="65.0" prefWidth="600.0" spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="pagesQuantityFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="200.0" spacing="6.0">
+               <children>
+                  <Label fx:id="pagesQuantityLabel" text="Pages Quantity">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="pagesQuantityTextField" prefHeight="38.0" prefWidth="200.0" promptText="Enter pages quantity" />
+               </children>
+            </VBox>
+            <VBox fx:id="pricePerUnitFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="200.0" spacing="6.0">
+               <children>
+                  <Label fx:id="pricePerUnitLabel" text="Price Per Unit (Rs.)">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="pricePerUnitTextField" prefHeight="38.0" prefWidth="200.0" promptText="Enter price per unit" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <VBox fx:id="serviceStatusFieldContainer" alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="600.0" spacing="6.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="serviceStatusLabel" text="Service Status">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="serviceStatusComboBox" prefHeight="38.0" prefWidth="300.0" promptText="Select service status" />
+         </children>
+      </VBox>
+      <HBox fx:id="serviceTotalArea" alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="600.0" spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="serviceTotalTitleLabel" text="Total Cost:" textFill="#1e293b">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label fx:id="serviceTotalCostLabel" text="Rs. 0.00" textFill="#059669">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <HBox fx:id="serviceFormButtonArea" alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="600.0" spacing="12.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Button fx:id="saveServiceBtn" mnemonicParsing="false" onAction="#saveService" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #059669; -fx-background-radius: 6;" text="Save Service" textFill="WHITE" />
+            <Button fx:id="cancelServiceBtn" mnemonicParsing="false" onAction="#cancelService" prefHeight="40.0" prefWidth="110.0" style="-fx-background-color: #64748B; -fx-background-radius: 6;" text="Cancel" textFill="WHITE" />
+         </children>
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+      </HBox>
+   </children>
+</VBox>
